@@ -28,6 +28,11 @@ Three jobs, each run in the real framework. The graph, the wording and the items
 - **Written once.** The questions in the `.toml` files were not tuned on these items.
 - **Waiting time** is from one afternoon with eight requests at a time, on a day when the large model was often slow. Its ordinary calls took 2 to 4 seconds. Costs are worked out from token counts.
 - The hook was run with calls in Claude Code's format, not in a long session.
+- [Offline multi-turn hook regressions](tests/README.md) now cover context
+  retention, structured messages, ambiguous authorization and failures. They
+  use scripted decisions, not inference or live Claude Code sessions. The
+  command pack has changed since the numbers above; those cached results
+  have not been rerun and do not qualify the revised hook.
 
 ## Files
 

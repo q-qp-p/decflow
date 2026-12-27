@@ -6,9 +6,9 @@ HERE = Path(__file__).parent
 LLM = "gemini-4-helium"
 DECFLOW = os.environ.get("DECFLOW", "decflow")
 
-def decflow(pack, text):
+def decflow(pack, text, *, timeout=None):
     """Returns the answer, what it cost, and what the small model alone would have said."""
-    out = subprocess.run([DECFLOW, "cascade", "--pack", HERE / f"{pack}.toml", "--input", "-"], input=text, capture_output=True, text=True, check=True)
+    out = subprocess.run([DECFLOW, "cascade", "--pack", HERE / f"{pack}.toml", "--input", "-"], input=text, capture_output=True, text=True, check=True, timeout=timeout)
     result = json.loads(out.stdout)["result"]
     answer = next(iter(result["outcomes"].values()))
     return {"answer": answer["final_value"], "usd": result["telemetry"]["est_usd"], "small": answer["fast_value"], "passed_on": answer["escalated"]}
